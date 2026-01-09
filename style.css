@@ -1,0 +1,127 @@
+:root {
+    --neon-purple: #bc13fe;
+    --neon-pink: #ff00ff;
+    --bg-color: #000000;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: 'Orbitron', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    cursor: pointer;
+    /* Indicate clickable */
+}
+
+.clock-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-height: 100vh;
+}
+
+.clock {
+    font-size: 12vw;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    background: linear-gradient(to bottom, var(--neon-pink), var(--neon-purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow:
+        0 0 10px rgba(188, 19, 254, 0.5),
+        0 0 20px rgba(255, 0, 255, 0.3);
+    white-space: nowrap;
+    user-select: none;
+    animation: breathe 3s infinite ease-in-out;
+}
+
+@keyframes breathe {
+
+    0%,
+    100% {
+        filter: drop-shadow(0 0 5px var(--neon-purple)) drop-shadow(0 0 10px var(--neon-pink));
+    }
+
+    50% {
+        filter: drop-shadow(0 0 20px var(--neon-purple)) drop-shadow(0 0 40px var(--neon-pink));
+    }
+}
+
+.timestamps {
+    margin-top: 2rem;
+    max-height: 30vh;
+    overflow-y: auto;
+    width: 80%;
+    text-align: center;
+    display: flex;
+    flex-direction: column-reverse;
+    /* Newest at top */
+    scrollbar-width: none;
+    /* Hide scrollbar for cleaner look */
+}
+
+.timestamps::-webkit-scrollbar {
+    display: none;
+}
+
+.timestamp-item {
+    font-size: 2rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0.2rem 0;
+    text-shadow: 0 0 5px var(--neon-purple);
+    animation: fadeSlideIn 0.3s ease-out;
+}
+
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Scanline effect */
+body::before {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(to bottom,
+            rgba(18, 16, 16, 0) 50%,
+            rgba(0, 0, 0, 0.25) 50%);
+    background-size: 100% 4px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Vignette */
+body::after {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: radial-gradient(circle, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.8) 100%);
+    z-index: 2;
+    pointer-events: none;
+}
